@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>페스룸 — 프리미엄 펫 라이프스타일</title>
+  <meta name="description" content="반려동물과 함께하는 더 나은 일상. 페스룸의 프리미엄 펫 케어 제품을 만나보세요.">
+
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/swiper@11/swiper-bundle.min.css">
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- ① Event Banner -->
+  <div class="event-bar" id="eventBar">
+    <div class="event-bar__inner">
+      <span class="event-bar__badge">SALE</span>
+      <span class="event-bar__text">봄맞이 특가! VIP 회원 <em>최대 50% 할인</em> — 4월 30일까지</span>
+    </div>
+    <button class="event-bar__close" id="eventBarClose" aria-label="배너 닫기">×</button>
+  </div>
+
+  <!-- ② Header -->
+  <header class="site-header" id="siteHeader">
+    <!-- Top Row -->
+    <div class="header-top">
+      <div class="container">
+        <div class="header-top__inner">
+          <a href="#" class="header-logo">PETHROOM</a>
+
+          <div class="header-search">
+            <input
+              class="header-search__input"
+              type="search"
+              placeholder="어떤 제품을 찾고 계세요?"
+              aria-label="상품 검색"
+            >
+            <button class="header-search__btn" aria-label="검색">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="header-actions">
+            <button class="header-action-btn" aria-label="로그인">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>로그인</span>
+            </button>
+            <button class="header-action-btn header-action-btn__cart-count" aria-label="장바구니">
+              <span style="position:relative; display:inline-block;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                <span class="cart-badge">2</span>
+              </span>
+              <span>장바구니</span>
+            </button>
+            <button class="hamburger" id="hamburger" aria-label="메뉴">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GNB Row -->
+    <nav class="header-gnb" aria-label="주 메뉴">
+      <div class="container">
+        <ul class="gnb-list">
+          <li class="gnb-item is-active">
+            <a href="#" class="gnb-item__link">전체</a>
+          </li>
+          <li class="gnb-item">
+            <a href="#" class="gnb-item__link">신상품</a>
+          </li>
+          <li class="gnb-item">
+            <a href="#" class="gnb-item__link">베스트</a>
+          </li>
+          <li class="gnb-item">
+            <a href="#" class="gnb-item__link">강아지</a>
+            <ul class="gnb-dropdown">
+              <li class="gnb-dropdown__item"><a href="#">간식 &amp; 영양제</a></li>
+              <li class="gnb-dropdown__item"><a href="#">장난감</a></li>
+              <li class="gnb-dropdown__item"><a href="#">하네스 &amp; 리드줄</a></li>
+              <li class="gnb-dropdown__item"><a href="#">침대 &amp; 쿠션</a></li>
+            </ul>
+          </li>
+          <li class="gnb-item">
+            <a href="#" class="gnb-item__link">고양이</a>
+            <ul class="gnb-dropdown">
+              <li class="gnb-dropdown__item"><a href="#">간식 &amp; 영양제</a></li>
+              <li class="gnb-dropdown__item"><a href="#">캣타워 &amp; 스크래처</a></li>
+              <li class="gnb-dropdown__item"><a href="#">모래 &amp; 화장실</a></li>
+              <li class="gnb-dropdown__item"><a href="#">장난감</a></li>
+            </ul>
+          </li>
+          <li class="gnb-item">
+            <a href="#" class="gnb-item__link">콜라보</a>
+          </li>
+          <li class="gnb-item">
+            <a href="#" class="gnb-item__link">VIP 혜택</a>
+          </li>
+          <li class="gnb-item">
+            <a href="#" class="gnb-item__link">프렌즈 앱</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ③ Hero Banner (margin-top pulls it behind the transparent sticky header) -->
+    <section class="hero-section" aria-label="메인 배너">
+      <div class="swiper hero-swiper" id="heroSwiper">
+        <div class="swiper-wrapper">
+
+          <!-- Slide 1 -->
+          <div class="swiper-slide">
+            <div class="hero-slide">
+              <div class="hero-slide__bg" style="background-image: url('https://picsum.photos/seed/pet1/1600/900');"></div>
+              <div class="hero-slide__overlay"></div>
+              <div class="container">
+                <div class="hero-slide__content">
+                  <p class="hero-slide__eyebrow">Spring Collection 2026</p>
+                  <h1 class="hero-slide__title">반려동물과<br>함께하는<br>더 나은 일상</h1>
+                  <p class="hero-slide__desc">페스룸의 프리미엄 제품으로<br>소중한 가족을 더 건강하게.</p>
+                  <div class="hero-slide__actions">
+                    <a href="#" class="btn btn--primary">지금 쇼핑하기</a>
+                    <a href="#" class="btn btn--outline">신상품 보기</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="swiper-slide">
+            <div class="hero-slide">
+              <div class="hero-slide__bg" style="background-image: url('https://picsum.photos/seed/pet2/1600/900');"></div>
+              <div class="hero-slide__overlay"></div>
+              <div class="container">
+                <div class="hero-slide__content">
+                  <p class="hero-slide__eyebrow">VIP Special Offer</p>
+                  <h1 class="hero-slide__title">VIP 회원<br>최대 50%<br>추가 할인</h1>
+                  <p class="hero-slide__desc">4월 30일까지 한정 특가.<br>지금 바로 VIP 혜택을 누리세요.</p>
+                  <div class="hero-slide__actions">
+                    <a href="#" class="btn btn--primary">혜택 확인하기</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="swiper-slide">
+            <div class="hero-slide">
+              <div class="hero-slide__bg" style="background-image: url('https://picsum.photos/seed/pet3/1600/900');"></div>
+              <div class="hero-slide__overlay"></div>
+              <div class="container">
+                <div class="hero-slide__content">
+                  <p class="hero-slide__eyebrow">PETHROOM Friends App</p>
+                  <h1 class="hero-slide__title">스마트한<br>펫 케어를<br>앱으로</h1>
+                  <p class="hero-slide__desc">IoT 디바이스 연동, 건강 기록,<br>커뮤니티까지 한 곳에서.</p>
+                  <div class="hero-slide__actions">
+                    <a href="#" class="btn btn--primary">앱 다운로드</a>
+                    <a href="#" class="btn btn--outline">자세히 보기</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- Pagination -->
+        <div class="swiper-pagination"></div>
+        <!-- Navigation -->
+        <button class="swiper-btn-prev" id="heroPrev" aria-label="이전 슬라이드">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <button class="swiper-btn-next" id="heroNext" aria-label="다음 슬라이드">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ④ Most Loved -->
+    <section class="section" aria-labelledby="most-loved-title">
+      <div class="container">
+        <div class="section__header" data-aos="fade-up">
+          <h2 class="section__title" id="most-loved-title">Most Loved ❤️</h2>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <a href="#" class="section__link">전체보기</a>
+            <div class="carousel-nav">
+              <button class="carousel-btn" id="mostLovedPrev" aria-label="이전">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+              <button class="carousel-btn" id="mostLovedNext" aria-label="다음">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper product-swiper" id="mostLovedSwiper" data-aos="fade-up" data-aos-delay="100">
+          <div class="swiper-wrapper">
+            <!-- Card 1 -->
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img src="https://picsum.photos/seed/prod1/400/400" alt="유기농 연어 간식" loading="lazy">
+                  <div class="product-card__badges">
+                    <span class="badge badge--best">BEST</span>
+                  </div>
+                  <button class="product-card__cart" aria-label="장바구니 담기">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                      <line x1="3" y1="6" x2="21" y2="6"/>
+                      <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__tag">For Dog</span>
+                  <h3 class="product-card__title">유기농 연어 & 고구마 간식</h3>
+                  <p class="product-card__desc">자연 유래 원료만 사용한 건강 간식</p>
+                  <div class="product-card__price">
+                    <span class="price--original">₩18,000</span>
+                    <span class="price--sale">₩12,600</span>
+                    <span class="price--vip">VIP 35% 추가할인</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img src="https://picsum.photos/seed/prod2/400/400" alt="프리미엄 하네스" loading="lazy">
+                  <div class="product-card__badges">
+                    <span class="badge badge--new">NEW</span>
+                  </div>
+                  <button class="product-card__cart" aria-label="장바구니 담기">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                      <line x1="3" y1="6" x2="21" y2="6"/>
+                      <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__tag">For Dog</span>
+                  <h3 class="product-card__title">에어메쉬 스텝인 하네스</h3>
+                  <p class="product-card__desc">통기성 극대화, 산책이 편안해지는 하네스</p>
+                  <div class="product-card__price">
+                    <span class="price--original">₩39,000</span>
+                    <span class="price--sale">₩27,300</span>
+                    <span class="price--vip">VIP 35% 추가할인</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img src="https://picsum.photos/seed/prod3/400/400" alt="고양이 캣타워" loading="lazy">
+                  <div class="product-card__badges">
+                    <span class="badge badge--best">BEST</span>
+                    <span class="badge badge--sale">-30%</span>
+                  </div>
+                  <button class="product-card__cart" aria-label="장바구니 담기">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                      <line x1="3" y1="6" x2="21" y2="6"/>
+                      <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__tag">For Cat</span>
+                  <h3 class="product-card__title">내추럴 사이잘 캣타워 미니</h3>
+                  <p class="product-card__desc">천연 사이잘 소재로 만든 스크래처 일체형</p>
+                  <div class="product-card__price">
+                    <span class="price--original">₩89,000</span>
+                    <span class="price--sale">₩62,300</span>
+                    <span class="price--vip">VIP 35% 추가할인</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img src="https://picsum.photos/seed/prod4/400/400" alt="반려동물 영양제" loading="lazy">
+                  <div class="product-card__badges">
+                    <span class="badge badge--vip">VIP</span>
+                  </div>
+                  <button class="product-card__cart" aria-label="장바구니 담기">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                      <line x1="3" y1="6" x2="21" y2="6"/>
+                      <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__tag">For Dog</span>
+                  <h3 class="product-card__title">관절 건강 오메가-3 영양제</h3>
+                  <p class="product-card__desc">노령견을 위한 맞춤 관절 케어 영양제</p>
+                  <div class="product-card__price">
+                    <span class="price--original">₩56,000</span>
+                    <span class="price--sale">₩39,200</span>
+                    <span class="price--vip">VIP 35% 추가할인</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Card 5 -->
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img src="https://picsum.photos/seed/prod5/400/400" alt="고양이 간식" loading="lazy">
+                  <button class="product-card__cart" aria-label="장바구니 담기">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                      <line x1="3" y1="6" x2="21" y2="6"/>
+                      <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__tag">For Cat</span>
+                  <h3 class="product-card__title">동결건조 참치 포켓 간식</h3>
+                  <p class="product-card__desc">참치 한 마리를 그대로 동결건조</p>
+                  <div class="product-card__price">
+                    <span class="price--original">₩12,000</span>
+                    <span class="price--sale">₩8,400</span>
+                    <span class="price--vip">VIP 35% 추가할인</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ New Arrival -->
+    <section class="section section--subtle" aria-labelledby="new-arrival-title">
+      <div class="container">
+        <div class="section__header" data-aos="fade-up">
+          <h2 class="section__title" id="new-arrival-title">New Arrival ✨</h2>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <a href="#" class="section__link">전체보기</a>
+            <div class="carousel-nav">
+              <button class="carousel-btn" id="newArrivalPrev" aria-label="이전">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+              <button class="carousel-btn" id="newArrivalNext" aria-label="다음">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper product-swiper" id="newArrivalSwiper" data-aos="fade-up" data-aos-delay="100">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img src="https://picsum.photos/seed/new1/400/400" alt="자동 급수기" loading="lazy">
+                  <div class="product-card__badges"><span class="badge badge--new">NEW</span></div>
+                  <button class="product-card__cart" aria-label="장바구니 담기">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                  </button>
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__tag">IoT Device</span>
+                  <h3 class="product-card__title">스마트 자동 급수기 Pro</h3>
+                  <p class="product-card__desc">앱 연동, 음수량 자동 기록, UV 살균</p>
+                  <div class="product-card__price">
+                    <span class="price--original">₩78,000</span>
+                    <span class="price--sale">₩54,600</span>
+                    <span class="price--vip">VIP 35% 추가할인</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img src="https://picsum.photos/seed/new2/400/400" alt="슬로우피더" loading="lazy">
+                  <div class="product-card__badges"><span class="badge badge--new">NEW</span></div>
+                  <button class="product-card__cart" aria-label="장바구니 담기">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                  </button>
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__tag">For Dog</span>
+                  <h3 class="product-card__title">실리콘 슬로우피더 볼</h3>
+                  <p class="product-card__desc">식사 속도를 줄여 소화를 돕는 디자인</p>
+                  <div class="product-card__price">
+                    <span class="price--original">₩22,000</span>
+                    <span class="price--sale">₩15,400</span>
+                    <span class="price--vip">VIP 35% 추가할인</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img src="https://picsum.photos/seed/new3/400/400" alt="고양이 숨숨집" loading="lazy">
+                  <div class="product-card__badges"><span class="badge badge--new">NEW</span></div>
+                  <button class="product-card__cart" aria-label="장바구니 담기">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                  </button>
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__tag">For Cat</span>
+                  <h3 class="product-card__title">오크우드 캣 하우스</h3>
+                  <p class="product-card__desc">천연 오크 합판으로 제작한 숨숨집</p>
+                  <div class="product-card__price">
+                    <span class="price--original">₩120,000</span>
+                    <span class="price--sale">₩84,000</span>
+                    <span class="price--vip">VIP 35% 추가할인</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img src="https://picsum.photos/seed/new4/400/400" alt="강아지 잠옷" loading="lazy">
+                  <div class="product-card__badges"><span class="badge badge--new">NEW</span></div>
+                  <button class="product-card__cart" aria-label="장바구니 담기">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                  </button>
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__tag">For Dog</span>
+                  <h3 class="product-card__title">봄봄 스트라이프 강아지 의류</h3>
+                  <p class="product-card__desc">항균 소재, 계절별 라인업 추가</p>
+                  <div class="product-card__price">
+                    <span class="price--original">₩34,000</span>
+                    <span class="price--sale">₩23,800</span>
+                    <span class="price--vip">VIP 35% 추가할인</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-card__img-wrap">
+                  <img src="https://picsum.photos/seed/new5/400/400" alt="고양이 장난감" loading="lazy">
+                  <div class="product-card__badges"><span class="badge badge--new">NEW</span></div>
+                  <button class="product-card__cart" aria-label="장바구니 담기">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                  </button>
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__tag">For Cat</span>
+                  <h3 class="product-card__title">인터랙티브 레이저 피더 장난감</h3>
+                  <p class="product-card__desc">자동 레이저 + 간식 보상 일체형</p>
+                  <div class="product-card__price">
+                    <span class="price--original">₩45,000</span>
+                    <span class="price--sale">₩31,500</span>
+                    <span class="price--vip">VIP 35% 추가할인</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑥ Curation Section -->
+    <section class="section" aria-labelledby="curation-title">
+      <div class="container">
+        <div class="section__header" data-aos="fade-up">
+          <h2 class="section__title" id="curation-title">테마 쇼핑</h2>
+        </div>
+        <div class="curation-grid">
+          <div class="curation-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="curation-card__bg" style="background-image: url('https://picsum.photos/seed/cur1/600/900');"></div>
+            <div class="curation-card__overlay"></div>
+            <div class="curation-card__body">
+              <p class="curation-card__category">Wellness</p>
+              <h3 class="curation-card__title">건강한 식사,<br>건강한 일상</h3>
+              <a href="#" class="curation-card__link">컬렉션 보기 →</a>
+            </div>
+          </div>
+          <div class="curation-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="curation-card__bg" style="background-image: url('https://picsum.photos/seed/cur2/600/400');"></div>
+            <div class="curation-card__overlay"></div>
+            <div class="curation-card__body">
+              <p class="curation-card__category">Outdoor</p>
+              <h3 class="curation-card__title">함께하는 야외 산책</h3>
+              <a href="#" class="curation-card__link">컬렉션 보기 →</a>
+            </div>
+          </div>
+          <div class="curation-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="curation-card__bg" style="background-image: url('https://picsum.photos/seed/cur3/600/400');"></div>
+            <div class="curation-card__overlay"></div>
+            <div class="curation-card__body">
+              <p class="curation-card__category">Home & Rest</p>
+              <h3 class="curation-card__title">집에서도 편안하게</h3>
+              <a href="#" class="curation-card__link">컬렉션 보기 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑦ App Promo -->
+    <section class="section app-promo" aria-labelledby="app-promo-title">
+      <div class="container">
+        <div class="app-promo__inner">
+          <div class="app-promo__content" data-aos="fade-right">
+            <p class="app-promo__eyebrow">PETHROOM Friends</p>
+            <h2 class="app-promo__title" id="app-promo-title">반려동물의<br>건강을 앱으로<br>관리하세요</h2>
+            <p class="app-promo__desc">
+              IoT 디바이스 연동, 식사·운동·건강 기록,<br>
+              수의사 Q&A, 커뮤니티까지.<br>
+              페스룸 프렌즈 앱 하나로 충분합니다.
+            </p>
+            <div class="app-promo__buttons">
+              <a href="#" class="app-store-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                </svg>
+                <span class="app-store-btn__label">
+                  <span class="app-store-btn__sub">Download on the</span>
+                  App Store
+                </span>
+              </a>
+              <a href="#" class="app-store-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3.18 23.76c.35.2.74.24 1.12.1l12.02-6.95-2.54-2.54-10.6 9.39zm-1.7-18.5c-.24.35-.38.77-.38 1.24v14.5c0 .47.14.89.38 1.24l.07.07 8.12-8.12v-.19L1.55 5.19l-.07.07zM20.67 10.7l-2.27-1.31-2.86 2.86 2.86 2.86 2.3-1.33c.65-.38.65-1.33-.03-1.71v.63zm-18.81 9.7l10.6-9.38-2.54-2.54-12.02 6.95c-.38.22-.62.6-.62 1.01s.24.78.58.96z"/>
+                </svg>
+                <span class="app-store-btn__label">
+                  <span class="app-store-btn__sub">Get it on</span>
+                  Google Play
+                </span>
+              </a>
+            </div>
+          </div>
+          <div class="app-promo__mockup" data-aos="fade-left" data-aos-delay="150">
+            <img
+              src="https://picsum.photos/seed/appmock/280/500"
+              alt="PETHROOM Friends 앱 화면"
+              class="app-promo__mockup-img"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑧ IoT Devices -->
+    <section class="section section--subtle" aria-labelledby="iot-title">
+      <div class="container">
+        <div class="section__header" data-aos="fade-up">
+          <h2 class="section__title" id="iot-title">스마트 펫 디바이스</h2>
+          <a href="#" class="section__link">전체보기</a>
+        </div>
+        <div class="iot-grid">
+          <div class="iot-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="iot-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                <path d="M8 12s1.5 2 4 2 4-2 4-2"/>
+                <line x1="9" y1="9" x2="9.01" y2="9"/>
+                <line x1="15" y1="9" x2="15.01" y2="9"/>
+              </svg>
+            </div>
+            <h3 class="iot-card__title">스마트 급수기</h3>
+            <p class="iot-card__desc">하루 음수량을 자동으로 측정하고 앱으로 확인하세요. UV 살균 기능으로 항상 깨끗한 물을.</p>
+          </div>
+          <div class="iot-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="iot-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <h3 class="iot-card__title">홈 카메라</h3>
+            <p class="iot-card__desc">외출 중에도 반려동물의 모습을 실시간으로 확인하고 간식을 원격으로 제공하세요.</p>
+          </div>
+          <div class="iot-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="iot-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </div>
+            <h3 class="iot-card__title">활동량 트래커</h3>
+            <p class="iot-card__desc">걸음 수, 활동 시간, 수면 패턴을 분석해 맞춤 건강 리포트를 제공합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑨ CSR Section -->
+    <section class="csr-section" aria-labelledby="csr-title">
+      <div class="csr-section__bg" style="background-image: url('https://picsum.photos/seed/csr/1600/700');"></div>
+      <div class="csr-section__overlay"></div>
+      <div class="container">
+        <div class="csr-section__content" data-aos="fade-up">
+          <p class="csr-section__eyebrow">PETHROOM Cares</p>
+          <h2 class="csr-section__title" id="csr-title">유기동물과 함께하는<br>더 나은 세상</h2>
+          <p class="csr-section__desc">
+            페스룸은 판매 금액의 일부를 유기동물 보호센터에 기부합니다.<br>
+            당신의 구매가 더 많은 생명을 살립니다.
+          </p>
+          <a href="#" class="btn btn--outline">페스룸 케어 알아보기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑩ Community Reviews -->
+    <section class="section" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section__header" data-aos="fade-up">
+          <h2 class="section__title" id="reviews-title">고객 리뷰 ⭐</h2>
+          <a href="#" class="section__link">전체 리뷰 보기</a>
+        </div>
+        <div class="swiper reviews-swiper" id="reviewsSwiper" data-aos="fade-up" data-aos-delay="100">
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <div class="review-card">
+                <div class="review-card__header">
+                  <div class="review-card__avatar">
+                    <img src="https://picsum.photos/seed/user1/80/80" alt="reviewer">
+                  </div>
+                  <div>
+                    <p class="review-card__name">김민정</p>
+                    <p class="review-card__date">2026.04.01</p>
+                  </div>
+                </div>
+                <div class="review-card__stars">★★★★★</div>
+                <p class="review-card__text">강아지가 너무 좋아해요! 간식 받고 나서 계속 기다리고 있을 정도로 맛있나봐요. 원료도 믿을 수 있어서 안심하고 줄 수 있습니다.</p>
+                <p class="review-card__product">구매 상품: <span>유기농 연어 & 고구마 간식</span></p>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="review-card">
+                <div class="review-card__header">
+                  <div class="review-card__avatar">
+                    <img src="https://picsum.photos/seed/user2/80/80" alt="reviewer">
+                  </div>
+                  <div>
+                    <p class="review-card__name">박서준</p>
+                    <p class="review-card__date">2026.03.28</p>
+                  </div>
+                </div>
+                <div class="review-card__stars">★★★★★</div>
+                <p class="review-card__text">하네스 착용감이 정말 좋습니다. 기존에 쓰던 하네스에서 바꾼 지 2주 됐는데 강아지가 훨씬 편해보여요. 소재도 고급스럽고 디자인도 예뻐요.</p>
+                <p class="review-card__product">구매 상품: <span>에어메쉬 스텝인 하네스</span></p>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="review-card">
+                <div class="review-card__header">
+                  <div class="review-card__avatar">
+                    <img src="https://picsum.photos/seed/user3/80/80" alt="reviewer">
+                  </div>
+                  <div>
+                    <p class="review-card__name">이수현</p>
+                    <p class="review-card__date">2026.03.20</p>
+                  </div>
+                </div>
+                <div class="review-card__stars">★★★★☆</div>
+                <p class="review-card__text">캣타워 조립이 조금 어려웠지만 완성하고 나니 정말 예쁘네요. 고양이도 바로 올라가서 놀고 있어요. 사이잘 소재라 스크래칭도 잘 됩니다.</p>
+                <p class="review-card__product">구매 상품: <span>내추럴 사이잘 캣타워 미니</span></p>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="review-card">
+                <div class="review-card__header">
+                  <div class="review-card__avatar">
+                    <img src="https://picsum.photos/seed/user4/80/80" alt="reviewer">
+                  </div>
+                  <div>
+                    <p class="review-card__name">최지은</p>
+                    <p class="review-card__date">2026.03.15</p>
+                  </div>
+                </div>
+                <div class="review-card__stars">★★★★★</div>
+                <p class="review-card__text">스마트 급수기 앱 연동이 너무 편해요! 외출 중에도 강아지 음수량 체크할 수 있어서 안심이에요. UV 살균 기능도 마음에 들어요.</p>
+                <p class="review-card__product">구매 상품: <span>스마트 자동 급수기 Pro</span></p>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="review-card">
+                <div class="review-card__header">
+                  <div class="review-card__avatar">
+                    <img src="https://picsum.photos/seed/user5/80/80" alt="reviewer">
+                  </div>
+                  <div>
+                    <p class="review-card__name">정민호</p>
+                    <p class="review-card__date">2026.03.10</p>
+                  </div>
+                </div>
+                <div class="review-card__stars">★★★★★</div>
+                <p class="review-card__text">VIP 회원 혜택이 정말 좋아요. 35% 추가 할인에 무료배송까지. 매달 필요한 간식이랑 영양제 주기적으로 구매하는데 매우 만족합니다.</p>
+                <p class="review-card__product">구매 상품: <span>관절 건강 오메가-3 영양제</span></p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ⑪ Footer -->
+  <footer class="site-footer" aria-label="푸터">
+    <div class="container">
+      <div class="footer-main">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <span class="footer-brand__logo">PETHROOM</span>
+          <p class="footer-brand__desc">
+            반려동물과 함께하는 더 나은 일상을 만드는<br>
+            프리미엄 펫 라이프스타일 브랜드
+          </p>
+          <div class="footer-brand__sns">
+            <a href="#" class="sns-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="#" class="sns-link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20.06 12 20.06 12 20.06s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/>
+              </svg>
+            </a>
+            <a href="#" class="sns-link" aria-label="Kakao">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3C6.477 3 2 6.477 2 10.5c0 2.686 1.67 5.04 4.2 6.385l-.85 3.125 3.64-2.4A12.3 12.3 0 0 0 12 18c5.523 0 10-3.477 10-7.5S17.523 3 12 3z" fill-opacity="0.7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Policy Links -->
+        <div class="footer-col">
+          <h3 class="footer-col__title">고객 지원</h3>
+          <ul class="footer-col__list">
+            <li><a href="#">공지사항</a></li>
+            <li><a href="#">자주 묻는 질문</a></li>
+            <li><a href="#">1:1 문의하기</a></li>
+            <li><a href="#">주문/배송 조회</a></li>
+            <li><a href="#">교환 & 반품</a></li>
+          </ul>
+        </div>
+
+        <!-- Info Links -->
+        <div class="footer-col">
+          <h3 class="footer-col__title">브랜드</h3>
+          <ul class="footer-col__list">
+            <li><a href="#">PETHROOM 소개</a></li>
+            <li><a href="#">PETHROOM Cares</a></li>
+            <li><a href="#">Friends App</a></li>
+            <li><a href="#">이용약관</a></li>
+            <li><a href="#">개인정보처리방침</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h3 class="footer-col__title">고객센터</h3>
+          <p class="footer-contact__phone">1588-0000</p>
+          <p class="footer-contact__hours">
+            평일 10:00 – 17:00<br>
+            점심 12:00 – 13:00 제외<br>
+            주말 & 공휴일 휴무
+          </p>
+          <a href="#" class="btn btn--dark btn--sm">1:1 채팅 문의</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-bottom__biz">
+          상호: (주)페스룸 | 대표: 홍길동 | 사업자등록번호: 123-45-67890<br>
+          통신판매업신고: 2020-서울강남-0000 | 주소: 서울특별시 강남구 테헤란로 123
+        </p>
+        <p class="footer-bottom__copy">© 2026 PETHROOM. All rights reserved.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

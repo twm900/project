@@ -1,0 +1,77 @@
+/* Design Tokens — PETHROOM V2 */
+:root {
+  /* Brand Colors */
+  --main-b: #3A6EF5;
+  --main-b-dark: #2855CC;
+  --main-b-light: #EBF0FF;
+  --accent: #FF6B35;
+  --accent-dark: #E05520;
+
+  /* Text */
+  --text-primary: #1A1A1A;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --text-inverted: #FFFFFF;
+
+  /* Backgrounds */
+  --bg-base: #FFFFFF;
+  --bg-subtle: #F7F7F7;
+  --bg-dark: #111111;
+  --bg-overlay: rgba(0, 0, 0, 0.45);
+
+  /* Price Colors */
+  --price-original: #AAAAAA;
+  --price-sale: #FF6B35;
+  --price-vip: #FF6B35;
+
+  /* Border */
+  --border-light: #EEEEEE;
+  --border-base: #DDDDDD;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 0 8px 32px rgba(0, 0, 0, 0.14);
+  --shadow-header: 0 2px 16px rgba(0, 0, 0, 0.08);
+
+  /* Spacing */
+  --sp-xs: 8px;
+  --sp-sm: 12px;
+  --sp-md: 20px;
+  --sp-lg: 40px;
+  --sp-xl: 60px;
+  --sp-2xl: 100px;
+
+  /* Container */
+  --container-max: 1320px;
+  --container-pad: 40px;
+
+  /* Header */
+  --event-bar-height: 40px;
+  --header-height: 108px;
+  --sticky-offset: 148px; /* event-bar + header */
+
+  /* Transitions */
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.4s ease;
+
+  /* Z-index */
+  --z-event-bar: 100;
+  --z-header: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --container-pad: 20px;
+    --header-height: 60px;
+    --event-bar-height: 36px;
+    --sticky-offset: 96px;
+  }
+}
