@@ -1,0 +1,56 @@
+/* ============================================================
+   마케팅 리포트 디자인 토큰
+   출처: Claude Design 핸드오프 번들 (2026-04-21)
+   용도: marketing-report/reports/ 하위 HTML 파일에서 공통 참조
+   ============================================================ */
+
+:root {
+  /* Color — Base */
+  --black:   #000000;
+  --dark:    #1c1c1e;
+  --card:    #2c2c2e;
+  --border:  #3a3a3c;
+  --muted:   #8e8e93;
+  --light:   #f5f5f7;
+  --white:   #ffffff;
+
+  /* Color — Semantic */
+  --blue:    #0071e3;
+  --red:     #ff3b30;
+  --green:   #34c759;
+  --orange:  #ff9500;
+  --yellow:  #ffd60a;
+
+  /* Typography */
+  --font-sans: -apple-system, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+
+  --text-xs:   13px;
+  --text-sm:   15px;
+  --text-base: 17px;
+  --text-md:   20px;
+  --text-lg:   24px;
+  --text-xl:   32px;
+  --text-2xl:  44px;
+  --text-3xl:  64px;
+  --text-hero: 80px;
+
+  /* Spacing */
+  --space-xs:  8px;
+  --space-sm:  16px;
+  --space-md:  24px;
+  --space-lg:  32px;
+  --space-xl:  48px;
+  --space-2xl: 80px;
+
+  /* Border Radius */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-pill: 20px;
+
+  /* Slide Canvas */
+  --slide-width:  1920px;
+  --slide-height: 1080px;
+  --slide-pad-x:  100px;
+  --slide-pad-y:   80px;
+}
